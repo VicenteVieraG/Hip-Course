@@ -1,16 +1,16 @@
 # Main CMake file
-
-#! CMake minimum version. Make sure your current CMake version is equal or greater than this
 cmake_minimum_required(VERSION 3.28.3)
 
 # Project name, version and languages
-#! Change the project name and version here
-project(MY_PROJECT VERSION 0.0.0 LANGUAGES C CXX)
+project(HIP_COURSE VERSION 0.0.0 LANGUAGES C CXX HIP)
 
 # Configure build options
 set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_HIP_STANDARD 26)
+set(CMAKE_HIP_STANDARD_REQUIRED ON)
+set(CMAKE_HIP_EXTENSIONS OFF)
 
 # Configuration to set binary output and modules directory.
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
@@ -27,7 +27,7 @@ option(ENABLE_WARNINGS "Enable compiler warnings." OFF)
 option(ENABLE_WARNINGS_AS_ERRORS "Enable compiler warnings as errors." OFF)
 option(ENABLE_CLANG_TIDY "Enable clang-tidy static analysis." OFF)
 option(ENABLE_SANITIZERS "Enable sanitizer helpers for targets." OFF)
-option(ENABLE_LTO_GLOBALY "Enable LTO/IPO globally for Release and RelWithDebInfo targets." OFF)
+option(ENABLE_LTO_GLOBALY "Enable LTO/IPO globally for Release and RelWithDebInfo targets." ON)
 
 # Modules include
 include(LTO)
@@ -40,8 +40,10 @@ if(BUILD_TESTS)
     enable_testing()
 endif()
 
+# Packages
+find_package(hip CONFIG REQUIRED)
+
 # Subdirectories
-#! NOTE: The add_subdirectory order matters
 add_subdirectory(config)
 add_subdirectory(external)
 add_subdirectory(src)
