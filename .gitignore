@@ -4,6 +4,8 @@ docs/html
 
 # Ignore Visual Studio Code settings
 .vscode
+.clangd
+.cache
 
 # Ignore AI configuration files
 .codex

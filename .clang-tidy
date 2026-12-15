@@ -46,12 +46,14 @@ Checks: >-
   readability-string-compare,
   readability-uniqueptr-delete-release,
   readability-use-anyofallof
-WarningsAsErrors: 'clang-analyzer-*,bugprone-*,performance-*'
-# Only emit diagnostics from first-party headers; vendored/generated paths are omitted.
-HeaderFilterRegex: '^/home/vicente/Source/CMake-Template/(app|src|includes|config)/'
-FormatStyle: file
+WarningsAsErrors: 'clang-analyzer-*,bugprone-*,performance-*,-performance-avoid-endl'
+# Match relative and absolute paths in downstream projects.
+HeaderFilterRegex: '(^|[/\\])(app|src|include|includes|config|tests)[/\\]'
+# Dependencies and generated headers can contain their own src or include trees.
+ExcludeHeaderFilterRegex: '(^|[/\\])(external|third_party|vendor|_deps|configured_files|CMakeFiles|build|cmake-build-[^/\\]+|tests[/\\]catch2)[/\\]'
 SystemHeaders: false
+FormatStyle: file
 CheckOptions:
-  - key: readability-function-cognitive-complexity.Threshold
-    value: '30'
+  readability-function-cognitive-complexity.Threshold: '30'
+  readability-braces-around-statements.ShortStatementLines: '2'
 ...

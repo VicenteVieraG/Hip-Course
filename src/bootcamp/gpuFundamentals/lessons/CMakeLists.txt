@@ -1,0 +1,1 @@
+add_subdirectory([l.1.1]:GPU-execution-and-first-HIP-kernel)
